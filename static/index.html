@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel de Gestión de Vacaciones | RR. HH.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #121316;
+      --bg-surface: #1a1c21;
+      --bg-elevated: #23262d;
+      --border: #30343e;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --accent-orange: #e06324;
+      --accent-amber: #f2994a;
+      --accent-red: #b52b1d;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --gradient-autumn: linear-gradient(135deg, #f2994a 0%, #e06324 52%, #b52b1d 100%);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 24px;
+    }
+    .container { max-width: 1180px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    h1 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.75rem;
+      background: var(--gradient-autumn);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .subtitle { color: var(--text-muted); font-size: 0.9rem; margin-top: 4px; }
+    .api-bar {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      background: var(--bg-surface);
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .api-bar input {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      width: 210px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .kpi-label { color: var(--text-muted); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.5px; }
+    .kpi-value { font-size: 1.8rem; font-weight: 700; margin-top: 6px; color: var(--accent-amber); }
+    .main-grid {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 900px) { .main-grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .card h2 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.15rem;
+      margin-bottom: 14px;
+      color: #fff;
+    }
+    .form-group { margin-bottom: 12px; }
+    label { display: block; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 5px; }
+    input, select {
+      width: 100%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+    input:focus { outline: none; border-color: var(--accent-amber); }
+    .btn {
+      background: var(--gradient-autumn);
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: opacity 0.2s;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-sm { padding: 6px 10px; font-size: 0.8rem; }
+    .btn-secondary { background: var(--bg-elevated); border: 1px solid var(--border); }
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .search-box { max-width: 280px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 11px 10px; border-bottom: 1px solid var(--border); }
+    th { color: var(--text-muted); font-weight: 500; font-size: 0.8rem; text-transform: uppercase; }
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      background: rgba(242, 153, 74, 0.16);
+      color: var(--accent-amber);
+      border: 1px solid rgba(242, 153, 74, 0.35);
+    }
+    .badge-low { background: rgba(239, 68, 68, 0.15); color: #f87171; border-color: rgba(239, 68, 68, 0.35); }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--bg-elevated);
+      border-left: 4px solid var(--accent-orange);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 8px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.45);
+      display: none;
+      z-index: 100;
+    }
+    .history-list { margin-top: 20px; }
+    .history-item {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+    }
+    .history-item:last-child { border-bottom: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Gestión de Vacaciones &amp; Días Libres</h1>
+        <p class="subtitle">Dashboard conectado a API REST y flujo automatizado n8n</p>
+      </div>
+      <div class="api-bar">
+        <span style="font-size:0.8rem;color:var(--text-muted)">X-API-Key:</span>
+        <input type="password" id="apiKeyInput" value="vacaciones-secret-key-2026" />
+        <button class="btn btn-sm" onclick="cargarTodo()">Conectar</button>
+      </div>
+    </header>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Empleados Registrados</div>
+        <div class="kpi-value" id="kpiEmpleados">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Total Días Disponibles</div>
+        <div class="kpi-value" id="kpiDiasTotales">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Promedio por Empleado</div>
+        <div class="kpi-value" id="kpiPromedio">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Estado de la API</div>
+        <div class="kpi-value" id="kpiEstado" style="font-size:1.2rem;color:var(--success)">● En línea</div>
+      </div>
+    </div>
+
+    <div class="main-grid">
+      <div class="card">
+        <h2>Registrar Nuevo Empleado</h2>
+        <form id="formAgregar">
+          <div class="form-group">
+            <label>Nombre completo</label>
+            <input type="text" id="fullName" placeholder="Ej. Laura Gómez Pérez" required />
+          </div>
+          <div class="form-group">
+            <label>Correo electrónico (clave en n8n)</label>
+            <input type="email" id="email" placeholder="laura.gomez@empresa.com" required />
+          </div>
+          <div class="form-group">
+            <label>Departamento</label>
+            <input type="text" id="department" value="Operaciones" required />
+          </div>
+          <div class="form-group">
+            <label>Días de vacaciones iniciales</label>
+            <input type="number" id="vacationDays" value="12" min="0" required />
+          </div>
+          <div class="form-group">
+            <label>Días por enfermedad (sick_days)</label>
+            <input type="number" id="sickDays" value="5" min="0" required />
+          </div>
+          <button type="submit" class="btn" style="width:100%">+ Agregar Empleado</button>
+        </form>
+      </div>
+
+      <div>
+        <div class="card">
+          <div class="toolbar">
+            <h2 style="margin:0">Saldo de Días por Empleado</h2>
+            <input type="text" id="searchInput" class="search-box" placeholder="Buscar por nombre o correo..." oninput="filtrarTabla()" />
+          </div>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Empleado</th>
+                  <th>Correo</th>
+                  <th>Depto.</th>
+                  <th>Vacaciones</th>
+                  <th>Ajustar Días</th>
+                </tr>
+              </thead>
+              <tbody id="tablaEmpleados"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card history-list">
+          <h2>Bitácora Reciente (n8n y Dashboard)</h2>
+          <div id="listaMovimientos"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    let empleadosCache = [];
+
+    function getHeaders() {
+      return {
+        'Content-Type': 'application/json',
+        'X-API-Key': document.getElementById('apiKeyInput').value.trim()
+      };
+    }
+
+    function showToast(msg, isError = false) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.borderLeftColor = isError ? '#ef4444' : '#e06324';
+      t.style.display = 'block';
+      setTimeout(() => { t.style.display = 'none'; }, 3500);
+    }
+
+    async function cargarEmpleados() {
+      const res = await fetch('/api/empleados', { headers: getHeaders() });
+      const data = await res.json();
+      if (!res.ok) {
+        document.getElementById('kpiEstado').textContent = '● Error Auth';
+        document.getElementById('kpiEstado').style.color = '#ef4444';
+        showToast(data.message || 'Error al autenticar', true);
+        return;
+      }
+      document.getElementById('kpiEstado').textContent = '● En línea';
+      document.getElementById('kpiEstado').style.color = '#22c55e';
+      empleadosCache = data.empleados || [];
+      renderTabla(empleadosCache);
+      actualizarKPIs(empleadosCache);
+    }
+
+    function actualizarKPIs(lista) {
+      const totalEmp = lista.length;
+      const totalDias = lista.reduce((acc, e) => acc + Number(e.vacation_days || 0), 0);
+      const prom = totalEmp ? (totalDias / totalEmp).toFixed(1) : 0;
+      document.getElementById('kpiEmpleados').textContent = totalEmp;
+      document.getElementById('kpiDiasTotales').textContent = totalDias;
+      document.getElementById('kpiPromedio').textContent = prom;
+    }
+
+    function renderTabla(lista) {
+      const tbody = document.getElementById('tablaEmpleados');
+      tbody.innerHTML = lista.map(e => `
+        <tr>
+          <td>#${e.id}</td>
+          <td><strong>${e.full_name}</strong></td>
+          <td style="color:var(--text-muted)">${e.email}</td>
+          <td>${e.department}</td>
+          <td><span class="badge ${e.vacation_days <= 3 ? 'badge-low' : ''}">${e.vacation_days} días</span></td>
+          <td>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <input type="number" id="dias-${e.id}" value="${e.vacation_days}" min="0" style="width:72px;padding:5px 8px;" />
+              <button class="btn btn-sm btn-secondary" onclick="actualizarDias('${e.email}', ${e.id})">Guardar</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function filtrarTabla() {
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      const filtrados = empleadosCache.filter(e =>
+        e.full_name.toLowerCase().includes(q) || e.email.toLowerCase().includes(q)
+      );
+      renderTabla(filtrados);
+    }
+
+    async function actualizarDias(email, id) {
+      const nuevosDias = Number(document.getElementById(`dias-${id}`).value);
+      const res = await fetch('/api/empleados/ajustar', {
+        method: 'PATCH',
+        headers: getHeaders(),
+        body: JSON.stringify({
+          email,
+          vacation_days: nuevosDias,
+          motivo: 'Actualización manual desde Dashboard RR. HH.'
+        })
+      });
+      const data = await res.json();
+      if (res.ok) {
+        showToast(`Saldo de ${email} actualizado a ${nuevosDias} días.`);
+        cargarTodo();
+      } else {
+        showToast(data.message || 'Error al actualizar', true);
+      }
+    }
+
+    document.getElementById('formAgregar').addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const payload = {
+        full_name: document.getElementById('fullName').value,
+        email: document.getElementById('email').value,
+        department: document.getElementById('department').value,
+        vacation_days: Number(document.getElementById('vacationDays').value),
+        sick_days: Number(document.getElementById('sickDays').value)
+      };
+      const res = await fetch('/api/empleados', {
+        method: 'POST',
+        headers: getHeaders(),
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (res.ok) {
+        showToast('Empleado agregado correctamente.');
+        document.getElementById('formAgregar').reset();
+        document.getElementById('department').value = 'Operaciones';
+        document.getElementById('vacationDays').value = 12;
+        document.getElementById('sickDays').value = 5;
+        cargarTodo();
+      } else {
+        showToast(data.message || 'No se pudo agregar', true);
+      }
+    });
+
+    async function cargarMovimientos() {
+      const res = await fetch('/api/movimientos', { headers: getHeaders() });
+      if (!res.ok) return;
+      const data = await res.json();
+      const cont = document.getElementById('listaMovimientos');
+      cont.innerHTML = (data.movimientos || []).map(m => `
+        <div class="history-item">
+          <div>
+            <strong>${m.full_name}</strong> (${m.email}) — <span style="color:var(--text-muted)">${m.detalle}</span>
+          </div>
+          <div>
+            <span class="badge">${m.dias_cambio >= 0 ? '+' + m.dias_cambio : m.dias_cambio} días (Saldo: ${m.saldo_resultante})</span>
+          </div>
+        </div>
+      `).join('') || '<p style="color:var(--text-muted);font-size:0.85rem;">Sin movimientos registrados aún.</p>';
+    }
+
+    function cargarTodo() {
+      cargarEmpleados();
+      cargarMovimientos();
+    }
+
+    cargarTodo();
+  </script>
+</body>
+</html>

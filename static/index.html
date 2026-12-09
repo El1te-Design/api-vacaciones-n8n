@@ -8,26 +8,27 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-base: #0e0d14;
-      --bg-surface: #161522;
-      --bg-elevated: #201e30;
-      --border: #2e2b45;
-      --text-main: #f4f3fa;
-      --text-muted: #9e9bb8;
-      --accent-violet: #8b5cf6;
-      --accent-purple: #a855f7;
-      --accent-lavender: #c084fc;
-      --accent-teal: #2dd4bf;
-      --success: #34d399;
-      --danger: #f87171;
-      --gradient-violet: linear-gradient(135deg, #c084fc 0%, #8b5cf6 55%, #6d28d9 100%);
+      --bg-base: #f5f4fa;
+      --bg-surface: #ffffff;
+      --bg-elevated: #f0eef9;
+      --border: #e2dff0;
+      --text-main: #181626;
+      --text-muted: #64607d;
+      --accent-violet: #7c3aed;
+      --accent-purple: #9333ea;
+      --accent-lavender: #6d28d9;
+      --accent-teal: #0d9488;
+      --success: #059669;
+      --danger: #dc2626;
+      --shadow-sm: 0 4px 20px rgba(24, 22, 38, 0.05);
+      --gradient-violet: linear-gradient(135deg, #9333ea 0%, #7c3aed 55%, #5b21b6 100%);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-base);
-      background-image: radial-gradient(circle at 12% 0%, rgba(139, 92, 246, 0.14), transparent 42%),
-                        radial-gradient(circle at 88% 10%, rgba(168, 85, 247, 0.10), transparent 38%);
+      background-image: radial-gradient(circle at 12% 0%, rgba(124, 58, 237, 0.08), transparent 42%),
+                        radial-gradient(circle at 88% 10%, rgba(147, 51, 234, 0.06), transparent 38%);
       color: var(--text-main);
       min-height: 100vh;
       padding: 24px;
@@ -45,6 +46,7 @@
       background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: 14px;
+      box-shadow: var(--shadow-sm);
       margin-bottom: 22px;
     }
     .brand-block { display: flex; flex-direction: column; }
@@ -74,15 +76,15 @@
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 700;
-      background: rgba(52, 211, 153, 0.12);
+      background: rgba(5, 150, 105, 0.10);
       color: var(--success);
-      border: 1px solid rgba(52, 211, 153, 0.32);
+      border: 1px solid rgba(5, 150, 105, 0.25);
       white-space: nowrap;
     }
     .api-status-pill.is-error {
-      background: rgba(248, 113, 113, 0.14);
+      background: rgba(220, 38, 38, 0.10);
       color: var(--danger);
-      border-color: rgba(248, 113, 113, 0.35);
+      border-color: rgba(220, 38, 38, 0.25);
     }
     .api-bar {
       display: flex;
@@ -108,6 +110,7 @@
       background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: 14px;
+      box-shadow: var(--shadow-sm);
       padding: 18px 20px;
       margin-bottom: 22px;
       position: relative;
@@ -121,7 +124,6 @@
       right: 0;
       height: 3px;
       background: var(--gradient-violet);
-      opacity: 0.85;
     }
     .register-top-card h2 {
       font-family: 'Plus Jakarta Sans', sans-serif;
@@ -129,7 +131,7 @@
       letter-spacing: -0.015em;
       font-size: 1.08rem;
       margin-bottom: 14px;
-      color: #fff;
+      color: var(--text-main);
     }
     .register-grid {
       display: grid;
@@ -144,6 +146,7 @@
       background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: 14px;
+      box-shadow: var(--shadow-sm);
       padding: 20px;
       margin-bottom: 22px;
     }
@@ -174,7 +177,7 @@
       letter-spacing: -0.015em;
       font-size: 1.05rem;
       margin-bottom: 4px;
-      color: #fff;
+      color: var(--text-main);
     }
     .chart-subtitle {
       color: var(--text-muted);
@@ -199,6 +202,7 @@
       background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: 14px;
+      box-shadow: var(--shadow-sm);
       padding: 20px;
     }
     .card h2 {
@@ -207,10 +211,10 @@
       letter-spacing: -0.015em;
       font-size: 1.12rem;
       margin-bottom: 14px;
-      color: #fff;
+      color: var(--text-main);
     }
     .form-group { margin-bottom: 12px; }
-    label { display: block; font-size: 0.84rem; color: var(--text-muted); margin-bottom: 5px; font-weight: 500; }
+    label { display: block; font-size: 0.84rem; color: var(--text-muted); margin-bottom: 5px; font-weight: 600; }
     input, select {
       width: 100%;
       font-family: 'Plus Jakarta Sans', sans-serif;
@@ -221,12 +225,16 @@
       border-radius: 8px;
       font-size: 0.9rem;
     }
-    input:focus { outline: none; border-color: var(--accent-violet); }
+    input:focus {
+      outline: none;
+      border-color: var(--accent-violet);
+      background: #ffffff;
+    }
 
     .btn {
       font-family: 'Plus Jakarta Sans', sans-serif;
       background: var(--gradient-violet);
-      color: #fff;
+      color: #ffffff;
       border: none;
       padding: 10px 16px;
       border-radius: 8px;
@@ -242,7 +250,10 @@
       border: 1px solid var(--border);
       color: var(--text-main);
     }
-    .btn-secondary:hover { border-color: var(--accent-violet); }
+    .btn-secondary:hover {
+      border-color: var(--accent-violet);
+      color: var(--accent-violet);
+    }
 
     .toolbar {
       display: flex;
@@ -262,8 +273,9 @@
       font-size: 0.74rem;
       text-transform: uppercase;
       letter-spacing: 0.05em;
+      background: #faf9fe;
     }
-    tbody tr:hover { background: rgba(139, 92, 246, 0.05); }
+    tbody tr:hover { background: rgba(124, 58, 237, 0.04); }
 
     .badge {
       display: inline-block;
@@ -271,14 +283,14 @@
       border-radius: 999px;
       font-weight: 700;
       font-size: 0.78rem;
-      background: rgba(168, 85, 247, 0.16);
+      background: rgba(124, 58, 237, 0.10);
       color: var(--accent-lavender);
-      border: 1px solid rgba(168, 85, 247, 0.36);
+      border: 1px solid rgba(124, 58, 237, 0.25);
     }
     .badge-low {
-      background: rgba(248, 113, 113, 0.15);
+      background: rgba(220, 38, 38, 0.10);
       color: var(--danger);
-      border-color: rgba(248, 113, 113, 0.35);
+      border-color: rgba(220, 38, 38, 0.25);
     }
 
     .history-list { margin-top: 20px; }
@@ -291,10 +303,10 @@
     .history-header h2 { margin-bottom: 0; }
     .history-tag {
       font-size: 0.75rem;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--accent-lavender);
-      background: rgba(139, 92, 246, 0.14);
-      border: 1px solid rgba(139, 92, 246, 0.3);
+      background: rgba(124, 58, 237, 0.10);
+      border: 1px solid rgba(124, 58, 237, 0.22);
       padding: 3px 9px;
       border-radius: 999px;
     }
@@ -313,14 +325,16 @@
       position: fixed;
       bottom: 20px;
       right: 20px;
-      background: var(--bg-elevated);
+      background: #ffffff;
+      border: 1px solid var(--border);
       border-left: 4px solid var(--accent-violet);
-      color: #fff;
+      color: var(--text-main);
       padding: 12px 18px;
       border-radius: 8px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 10px 25px rgba(24, 22, 38, 0.14);
       display: none;
       z-index: 100;
+      font-weight: 600;
     }
   </style>
 </head>
@@ -334,7 +348,7 @@
       <div class="header-controls">
         <div class="api-status-pill" id="kpiEstado">● En línea</div>
         <div class="api-bar">
-          <span style="font-size:0.78rem;color:var(--text-muted)">X-API-Key:</span>
+          <span style="font-size:0.78rem;color:var(--text-muted);font-weight:600;">X-API-Key:</span>
           <input type="password" id="apiKeyInput" value="vacaciones-secret-key-2026" />
           <button class="btn btn-sm" onclick="cargarTodo()">Conectar</button>
         </div>
@@ -448,7 +462,7 @@
     function showToast(msg, isError = false) {
       const t = document.getElementById('toast');
       t.textContent = msg;
-      t.style.borderLeftColor = isError ? '#f87171' : '#8b5cf6';
+      t.style.borderLeftColor = isError ? '#dc2626' : '#7c3aed';
       t.style.display = 'block';
       setTimeout(() => { t.style.display = 'none'; }, 3500);
     }
@@ -479,7 +493,7 @@
 
       const labels = lista.map(e => e.full_name);
       const dias = lista.map(e => Number(e.vacation_days || 0));
-      const colores = ['#a855f7', '#8b5cf6', '#c084fc', '#2dd4bf', '#7c3aed', '#6366f1', '#d8b4fe'];
+      const colores = ['#7c3aed', '#9333ea', '#a855f7', '#0d9488', '#6d28d9', '#4f46e5', '#c084fc'];
 
       if (chartDistribucion) chartDistribucion.destroy();
       if (chartComparativa) chartComparativa.destroy();
@@ -491,7 +505,7 @@
           datasets: [{
             data: dias,
             backgroundColor: colores,
-            borderColor: '#161522',
+            borderColor: '#ffffff',
             borderWidth: 2
           }]
         },
@@ -502,7 +516,7 @@
           plugins: {
             legend: {
               position: 'right',
-              labels: { color: '#f4f3fa', boxWidth: 12, font: { family: "'Plus Jakarta Sans', sans-serif" } }
+              labels: { color: '#181626', boxWidth: 12, font: { family: "'Plus Jakarta Sans', sans-serif", weight: '600' } }
             },
             tooltip: {
               callbacks: {
@@ -525,8 +539,8 @@
             {
               label: 'Días disponibles',
               data: dias,
-              backgroundColor: 'rgba(139, 92, 246, 0.85)',
-              borderColor: '#c084fc',
+              backgroundColor: 'rgba(124, 58, 237, 0.85)',
+              borderColor: '#6d28d9',
               borderWidth: 1,
               borderRadius: 6
             },
@@ -534,7 +548,7 @@
               label: `Promedio (${promedio})`,
               data: labels.map(() => promedio),
               type: 'line',
-              borderColor: '#2dd4bf',
+              borderColor: '#0d9488',
               borderDash: [5, 5],
               borderWidth: 2,
               pointRadius: 0,
@@ -547,17 +561,17 @@
           maintainAspectRatio: false,
           scales: {
             x: {
-              ticks: { color: '#9e9bb8', font: { family: "'Plus Jakarta Sans', sans-serif" } },
+              ticks: { color: '#64607d', font: { family: "'Plus Jakarta Sans', sans-serif" } },
               grid: { display: false }
             },
             y: {
               beginAtZero: true,
-              ticks: { color: '#9e9bb8', font: { family: "'Plus Jakarta Sans', sans-serif" } },
-              grid: { color: 'rgba(255,255,255,0.06)' }
+              ticks: { color: '#64607d', font: { family: "'Plus Jakarta Sans', sans-serif" } },
+              grid: { color: 'rgba(24, 22, 38, 0.07)' }
             }
           },
           plugins: {
-            legend: { labels: { color: '#f4f3fa', font: { family: "'Plus Jakarta Sans', sans-serif" } } }
+            legend: { labels: { color: '#181626', font: { family: "'Plus Jakarta Sans', sans-serif", weight: '600' } } }
           }
         }
       });

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Panel de Gestión de Vacaciones | RR. HH.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-base: #0e0d14;
@@ -24,7 +24,7 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'DM Sans', sans-serif;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-base);
       background-image: radial-gradient(circle at 12% 0%, rgba(139, 92, 246, 0.14), transparent 42%),
                         radial-gradient(circle at 88% 10%, rgba(168, 85, 247, 0.10), transparent 38%);
@@ -49,14 +49,16 @@
     }
     .brand-block { display: flex; flex-direction: column; }
     h1 {
-      font-family: 'Fraunces', serif;
-      font-size: 1.6rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-size: 1.55rem;
       line-height: 1.2;
       background: var(--gradient-violet);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    .subtitle { color: var(--text-muted); font-size: 0.86rem; margin-top: 3px; }
+    .subtitle { color: var(--text-muted); font-size: 0.85rem; margin-top: 3px; }
 
     .header-controls {
       display: flex;
@@ -126,36 +128,82 @@
       background: var(--gradient-violet);
       opacity: 0.75;
     }
+    .kpi-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
     .kpi-label {
       color: var(--text-muted);
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+    }
+    .kpi-toggle {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.7rem;
       font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .kpi-toggle:hover {
+      color: var(--accent-lavender);
+      border-color: var(--accent-violet);
     }
     .kpi-value {
       font-size: 1.85rem;
-      font-weight: 700;
-      margin-top: 6px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-top: 8px;
       color: var(--accent-lavender);
+      transition: filter 0.2s ease, opacity 0.2s ease;
+    }
+    .kpi-value.is-hidden {
+      filter: blur(7px);
+      opacity: 0.35;
+      user-select: none;
     }
 
-    /* Charts */
-    .charts-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 20px;
-      margin-bottom: 22px;
-    }
-    .chart-card {
+    /* Single Block with Separated Charts */
+    .charts-panel {
       background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 20px;
+      margin-bottom: 22px;
     }
-    .chart-card h2 {
-      font-family: 'Fraunces', serif;
-      font-size: 1.08rem;
+    .charts-split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .chart-slot {
+      padding: 4px 8px;
+    }
+    .chart-slot + .chart-slot {
+      border-left: 1px solid var(--border);
+      padding-left: 24px;
+    }
+    @media (max-width: 920px) {
+      .charts-split { grid-template-columns: 1fr; gap: 24px; }
+      .chart-slot + .chart-slot {
+        border-left: none;
+        padding-left: 8px;
+        border-top: 1px solid var(--border);
+        padding-top: 20px;
+      }
+    }
+    .chart-slot h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      font-size: 1.05rem;
       margin-bottom: 4px;
       color: #fff;
     }
@@ -186,15 +234,18 @@
       padding: 20px;
     }
     .card h2 {
-      font-family: 'Fraunces', serif;
-      font-size: 1.15rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      font-size: 1.12rem;
       margin-bottom: 14px;
       color: #fff;
     }
     .form-group { margin-bottom: 12px; }
-    label { display: block; font-size: 0.84rem; color: var(--text-muted); margin-bottom: 5px; }
+    label { display: block; font-size: 0.84rem; color: var(--text-muted); margin-bottom: 5px; font-weight: 500; }
     input, select {
       width: 100%;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       background: var(--bg-elevated);
       border: 1px solid var(--border);
       color: var(--text-main);
@@ -205,6 +256,7 @@
     input:focus { outline: none; border-color: var(--accent-violet); }
 
     .btn {
+      font-family: 'Plus Jakarta Sans', sans-serif;
       background: var(--gradient-violet);
       color: #fff;
       border: none;
@@ -238,10 +290,10 @@
     th, td { text-align: left; padding: 11px 10px; border-bottom: 1px solid var(--border); }
     th {
       color: var(--text-muted);
-      font-weight: 600;
-      font-size: 0.76rem;
+      font-weight: 700;
+      font-size: 0.74rem;
       text-transform: uppercase;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.05em;
     }
     tbody tr:hover { background: rgba(139, 92, 246, 0.05); }
 
@@ -271,6 +323,7 @@
     .history-header h2 { margin-bottom: 0; }
     .history-tag {
       font-size: 0.75rem;
+      font-weight: 600;
       color: var(--accent-lavender);
       background: rgba(139, 92, 246, 0.14);
       border: 1px solid rgba(139, 92, 246, 0.3);
@@ -322,32 +375,43 @@
 
     <div class="kpi-grid">
       <div class="kpi-card">
-        <div class="kpi-label">Empleados Registrados</div>
-        <div class="kpi-value" id="kpiEmpleados">0</div>
+        <div class="kpi-top">
+          <span class="kpi-label">Empleados Registrados</span>
+          <button type="button" class="kpi-toggle" onclick="toggleKpiVisibility('kpiEmpleados', this)">Mostrar</button>
+        </div>
+        <div class="kpi-value is-hidden" id="kpiEmpleados">0</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Total Días Disponibles</div>
-        <div class="kpi-value" id="kpiDiasTotales">0</div>
+        <div class="kpi-top">
+          <span class="kpi-label">Total Días Disponibles</span>
+          <button type="button" class="kpi-toggle" onclick="toggleKpiVisibility('kpiDiasTotales', this)">Mostrar</button>
+        </div>
+        <div class="kpi-value is-hidden" id="kpiDiasTotales">0</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Promedio por Empleado</div>
-        <div class="kpi-value" id="kpiPromedio">0</div>
+        <div class="kpi-top">
+          <span class="kpi-label">Promedio por Empleado</span>
+          <button type="button" class="kpi-toggle" onclick="toggleKpiVisibility('kpiPromedio', this)">Mostrar</button>
+        </div>
+        <div class="kpi-value is-hidden" id="kpiPromedio">0</div>
       </div>
     </div>
 
-    <div class="charts-grid">
-      <div class="chart-card">
-        <h2>Distribución del Total de Días Disponibles</h2>
-        <p class="chart-subtitle">Cuántos días concentra cada persona sobre el total acumulado</p>
-        <div class="chart-box">
-          <canvas id="chartDistribucion"></canvas>
+    <div class="charts-panel">
+      <div class="charts-split">
+        <div class="chart-slot">
+          <h2>Distribución del Total de Días Disponibles</h2>
+          <p class="chart-subtitle">Cuántos días concentra cada persona sobre el total acumulado</p>
+          <div class="chart-box">
+            <canvas id="chartDistribucion"></canvas>
+          </div>
         </div>
-      </div>
-      <div class="chart-card">
-        <h2>Días Disponibles por Empleado vs. Promedio</h2>
-        <p class="chart-subtitle">Comparativa individual frente a la media general</p>
-        <div class="chart-box">
-          <canvas id="chartComparativa"></canvas>
+        <div class="chart-slot">
+          <h2>Días Disponibles por Empleado vs. Promedio</h2>
+          <p class="chart-subtitle">Comparativa individual frente a la media general</p>
+          <div class="chart-box">
+            <canvas id="chartComparativa"></canvas>
+          </div>
         </div>
       </div>
     </div>
@@ -422,6 +486,12 @@
     let chartDistribucion = null;
     let chartComparativa = null;
 
+    function toggleKpiVisibility(id, btn) {
+      const el = document.getElementById(id);
+      const hidden = el.classList.toggle('is-hidden');
+      btn.textContent = hidden ? 'Mostrar' : 'Ocultar';
+    }
+
     function getHeaders() {
       return {
         'Content-Type': 'application/json',
@@ -493,7 +563,10 @@
           maintainAspectRatio: false,
           cutout: '62%',
           plugins: {
-            legend: { position: 'right', labels: { color: '#f4f3fa', boxWidth: 12 } },
+            legend: {
+              position: 'right',
+              labels: { color: '#f4f3fa', boxWidth: 12, font: { family: "'Plus Jakarta Sans', sans-serif" } }
+            },
             tooltip: {
               callbacks: {
                 label: (ctx) => {
@@ -536,11 +609,18 @@
           responsive: true,
           maintainAspectRatio: false,
           scales: {
-            x: { ticks: { color: '#9e9bb8' }, grid: { display: false } },
-            y: { beginAtZero: true, ticks: { color: '#9e9bb8' }, grid: { color: 'rgba(255,255,255,0.06)' } }
+            x: {
+              ticks: { color: '#9e9bb8', font: { family: "'Plus Jakarta Sans', sans-serif" } },
+              grid: { display: false }
+            },
+            y: {
+              beginAtZero: true,
+              ticks: { color: '#9e9bb8', font: { family: "'Plus Jakarta Sans', sans-serif" } },
+              grid: { color: 'rgba(255,255,255,0.06)' }
+            }
           },
           plugins: {
-            legend: { labels: { color: '#f4f3fa' } }
+            legend: { labels: { color: '#f4f3fa', font: { family: "'Plus Jakarta Sans', sans-serif" } } }
           }
         }
       });

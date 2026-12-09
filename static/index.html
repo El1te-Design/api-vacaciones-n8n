@@ -87,22 +87,7 @@
       border-color: rgba(220, 38, 38, 0.25);
     }
     .api-bar {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      background: var(--bg-elevated);
-      padding: 5px 8px 5px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-    }
-    .api-bar input {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      padding: 5px 10px;
-      border-radius: 6px;
-      font-size: 0.82rem;
-      width: 195px;
+      display: none;
     }
 
     /* Top Registration Block */
@@ -347,10 +332,8 @@
       </div>
       <div class="header-controls">
         <div class="api-status-pill" id="kpiEstado">● En línea</div>
-        <div class="api-bar">
-          <span style="font-size:0.78rem;color:var(--text-muted);font-weight:600;">X-API-Key:</span>
-          <input type="password" id="apiKeyInput" value="vacaciones-secret-key-2026" />
-          <button class="btn btn-sm" onclick="cargarTodo()">Conectar</button>
+        <div class="api-bar" aria-hidden="true">
+          <input type="password" id="apiKeyInput" value="vacaciones-secret-key-2026" tabindex="-1" />
         </div>
       </div>
     </header>

@@ -103,22 +103,17 @@
       width: 195px;
     }
 
-    /* KPIs */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-      margin-bottom: 22px;
-    }
-    .kpi-card {
+    /* Top Registration Block */
+    .register-top-card {
       background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 18px 20px;
+      margin-bottom: 22px;
       position: relative;
       overflow: hidden;
     }
-    .kpi-card::before {
+    .register-top-card::before {
       content: "";
       position: absolute;
       top: 0;
@@ -126,49 +121,23 @@
       right: 0;
       height: 3px;
       background: var(--gradient-violet);
-      opacity: 0.75;
+      opacity: 0.85;
     }
-    .kpi-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-    .kpi-label {
-      color: var(--text-muted);
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      font-weight: 700;
-    }
-    .kpi-toggle {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--text-muted);
+    .register-top-card h2 {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.7rem;
-      font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 6px;
-      cursor: pointer;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      font-size: 1.08rem;
+      margin-bottom: 14px;
+      color: #fff;
     }
-    .kpi-toggle:hover {
-      color: var(--accent-lavender);
-      border-color: var(--accent-violet);
+    .register-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      align-items: end;
     }
-    .kpi-value {
-      font-size: 1.85rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-top: 8px;
-      color: var(--accent-lavender);
-      transition: filter 0.2s ease, opacity 0.2s ease;
-    }
-    .kpi-value.is-hidden {
-      filter: blur(7px);
-      opacity: 0.35;
-      user-select: none;
-    }
+    .register-grid .form-group { margin-bottom: 0; }
 
     /* Single Block with Separated Charts */
     .charts-panel {
@@ -221,11 +190,10 @@
     /* Main Workspace Layout */
     .main-grid {
       display: grid;
-      grid-template-columns: 340px 1fr;
+      grid-template-columns: 1fr;
       gap: 20px;
       align-items: start;
     }
-    @media (max-width: 920px) { .main-grid { grid-template-columns: 1fr; } }
 
     .card {
       background: var(--bg-surface);
@@ -373,29 +341,34 @@
       </div>
     </header>
 
-    <div class="kpi-grid">
-      <div class="kpi-card">
-        <div class="kpi-top">
-          <span class="kpi-label">Empleados Registrados</span>
-          <button type="button" class="kpi-toggle" onclick="toggleKpiVisibility('kpiEmpleados', this)">Mostrar</button>
+    <section class="register-top-card">
+      <h2>Registrar Nuevo Empleado</h2>
+      <form id="formAgregar" class="register-grid">
+        <div class="form-group">
+          <label>Nombre completo</label>
+          <input type="text" id="fullName" placeholder="Ej. Laura Gómez Pérez" required />
         </div>
-        <div class="kpi-value is-hidden" id="kpiEmpleados">0</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-top">
-          <span class="kpi-label">Total Días Disponibles</span>
-          <button type="button" class="kpi-toggle" onclick="toggleKpiVisibility('kpiDiasTotales', this)">Mostrar</button>
+        <div class="form-group">
+          <label>Correo electrónico (clave en n8n)</label>
+          <input type="email" id="email" placeholder="laura.gomez@empresa.com" required />
         </div>
-        <div class="kpi-value is-hidden" id="kpiDiasTotales">0</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-top">
-          <span class="kpi-label">Promedio por Empleado</span>
-          <button type="button" class="kpi-toggle" onclick="toggleKpiVisibility('kpiPromedio', this)">Mostrar</button>
+        <div class="form-group">
+          <label>Departamento</label>
+          <input type="text" id="department" value="Operaciones" required />
         </div>
-        <div class="kpi-value is-hidden" id="kpiPromedio">0</div>
-      </div>
-    </div>
+        <div class="form-group">
+          <label>Días de vacaciones iniciales</label>
+          <input type="number" id="vacationDays" value="12" min="0" required />
+        </div>
+        <div class="form-group">
+          <label>Días por enfermedad (sick_days)</label>
+          <input type="number" id="sickDays" value="5" min="0" required />
+        </div>
+        <div class="form-group">
+          <button type="submit" class="btn" style="width:100%">+ Agregar Empleado</button>
+        </div>
+      </form>
+    </section>
 
     <div class="charts-panel">
       <div class="charts-split">
@@ -417,33 +390,6 @@
     </div>
 
     <div class="main-grid">
-      <div class="card">
-        <h2>Registrar Nuevo Empleado</h2>
-        <form id="formAgregar">
-          <div class="form-group">
-            <label>Nombre completo</label>
-            <input type="text" id="fullName" placeholder="Ej. Laura Gómez Pérez" required />
-          </div>
-          <div class="form-group">
-            <label>Correo electrónico (clave en n8n)</label>
-            <input type="email" id="email" placeholder="laura.gomez@empresa.com" required />
-          </div>
-          <div class="form-group">
-            <label>Departamento</label>
-            <input type="text" id="department" value="Operaciones" required />
-          </div>
-          <div class="form-group">
-            <label>Días de vacaciones iniciales</label>
-            <input type="number" id="vacationDays" value="12" min="0" required />
-          </div>
-          <div class="form-group">
-            <label>Días por enfermedad (sick_days)</label>
-            <input type="number" id="sickDays" value="5" min="0" required />
-          </div>
-          <button type="submit" class="btn" style="width:100%">+ Agregar Empleado</button>
-        </form>
-      </div>
-
       <div>
         <div class="card">
           <div class="toolbar">
@@ -486,12 +432,6 @@
     let chartDistribucion = null;
     let chartComparativa = null;
 
-    function toggleKpiVisibility(id, btn) {
-      const el = document.getElementById(id);
-      const hidden = el.classList.toggle('is-hidden');
-      btn.textContent = hidden ? 'Mostrar' : 'Ocultar';
-    }
-
     function getHeaders() {
       return {
         'Content-Type': 'application/json',
@@ -524,17 +464,14 @@
       setApiStatus(true, '● En línea');
       empleadosCache = data.empleados || [];
       renderTabla(empleadosCache);
-      actualizarKPIs(empleadosCache);
+      actualizarResumen(empleadosCache);
     }
 
-    function actualizarKPIs(lista) {
+    function actualizarResumen(lista) {
       const totalEmp = lista.length;
       const totalDias = lista.reduce((acc, e) => acc + Number(e.vacation_days || 0), 0);
-      const prom = totalEmp ? (totalDias / totalEmp).toFixed(1) : 0;
-      document.getElementById('kpiEmpleados').textContent = totalEmp;
-      document.getElementById('kpiDiasTotales').textContent = totalDias;
-      document.getElementById('kpiPromedio').textContent = prom;
-      renderGraficas(lista, totalDias, Number(prom));
+      const prom = totalEmp ? Number((totalDias / totalEmp).toFixed(1)) : 0;
+      renderGraficas(lista, totalDias, prom);
     }
 
     function renderGraficas(lista, totalDias, promedio) {
